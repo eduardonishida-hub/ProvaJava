@@ -32,3 +32,133 @@ public abstract class Robo {
         this.pontos = 0;
         this.totalCombates = 0;
     }
+
+    public int getCodigo() {
+        return codigo;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public int getAtaque() {
+        return ataque;
+    }
+
+    public int getDefesa() {
+        return defesa;
+    }
+
+    public int getEnergiaAtual() {
+        return energiaAtual;
+    }
+
+    public int getVitorias() {
+        return vitorias;
+    }
+
+    public int getDerrotas() {
+        return derrotas;
+    }
+
+    public int getPontos() {
+        return pontos;
+    }
+
+    public int getTotalCombates() {
+        return totalCombates;
+    }
+
+    public boolean estaDestruido() {
+        return energiaAtual <= 0;
+    }
+
+    public boolean podeLutar() {
+        return energiaAtual >= 30;
+    }
+
+    public String getSituacao() {
+        if (energiaAtual >= 30) {
+            return "Disponível";
+        }
+        return "Em Recuperação";
+    }
+
+    public int calcularDano(Robo adversario, int rodada) {
+        int dano = (ataque + getBonusAtaque()) - adversario.defesa;
+        if (dano < 5) {
+            dano = 5;
+        }
+        if (rodada % 2 == 0) {
+            dano += 5;
+        }
+        return adversario.ajustarDanoRecebido(dano);
+    }
+
+    public void receberDano(int dano) {
+        if (dano <= 0) {
+            return;
+        }
+        energiaAtual -= dano;
+        if (energiaAtual < 0) {
+            energiaAtual = 0;
+        }
+    }
+
+    public void registrarVitoria() {
+        vitorias++;
+        pontos += 3;
+        totalCombates++;
+    }
+
+    public void registrarDerrota() {
+        derrotas++;
+        totalCombates++;
+    }
+
+    public void registrarEmpate() {
+        pontos += 1;
+        totalCombates++;
+    }
+
+    public void registrarFolga() {
+        pontos += 1;
+    }
+
+    public boolean recuperarEnergia(int quantidade) {
+        if (quantidade <= 0 || quantidade % 10 != 0) {
+            return false;
+        }
+        int custo = quantidade / 10;
+        if (custo > pontos || energiaAtual + quantidade > 100) {
+            return false;
+        }
+        pontos -= custo;
+        energiaAtual += quantidade;
+        return true;
+    }
+
+    public double getAproveitamento() {
+        if (totalCombates == 0) {
+            return 0;
+        }
+        return (vitorias * 100.0) / totalCombates;
+    }
+
+    public void exibirDados() {
+        System.out.println("Codigo: " + this.codigo + " | Nome: " + this.nome + " | Energia: " + this.energiaAtual
+                + " | Ataque: " + this.ataque + " | Defesa: " + this.defesa + " | Pontos: " + this.pontos
+                + " | Vitorias: " + this.vitorias + " | Derrotas: " + this.derrotas
+                + " | Disponível: " + (this.getSituacao()));
+    }
+
+    public abstract String getTipo();
+
+    public int getBonusAtaque() {
+        return 0;
+    }
+
+    public int ajustarDanoRecebido(int dano) {
+        return dano;
+    }
+}
