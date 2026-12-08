@@ -33,6 +33,17 @@ public abstract class Robo {
         this.totalCombates = 0;
     }
 
+    // Contrutor do Robo da BD
+    public Robo(int codigo, String nome, int ataque, int defesa, int energiaAtual,
+            int vitorias, int derrotas, int pontos, int totalCombates) {
+        this(codigo, nome, ataque, defesa);
+        this.energiaAtual = energiaAtual;
+        this.vitorias = vitorias;
+        this.derrotas = derrotas;
+        this.pontos = pontos;
+        this.totalCombates = totalCombates;
+    }
+
     public int getCodigo() {
         return codigo;
     }

@@ -1,3 +1,5 @@
+
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.InputMismatchException;
 import java.util.Scanner;
@@ -5,13 +7,21 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner s = new Scanner(System.in);
-        ArrayList<Robo> robos = new ArrayList<>();
-        robos.add(new RoboOfensivo(1, "Olise", 30, 15));
-        robos.add(new RoboDefensivo(2, "Van Dijk", 25, 20));
-        robos.add(new RoboEquilibrado(3, "Dani Olmo", 26, 18));
+        RoboDAO dao;
+        ArrayList<Robo> robos;
+        try {
+            dao = new RoboDAO();
+            robos = dao.listarTodos();
+            // Banco vazio: grava os robôs iniciais
+        } catch (SQLException e) {
+            System.out.println("Não foi possível iniciar o campeonato: " + e.getMessage());
+            s.close();
+            return;
+        }
+
         int opt = -1;
         do {
-            System.out.println("==== Rinha de robos ====");
+            System.out.println("==== Torneio de robos ====");
             System.out.println("0. Sair");
             System.out.println("1. Cadastrar robô");
             System.out.println("2. Consultar robô");
@@ -29,19 +39,19 @@ public class Main {
                     System.out.println("Adeus!");
                     break;
                 case 1:
-                    Torneio.cadastrar(s, robos);
+                    Torneio.cadastrar(s, robos, dao);
                     break;
                 case 2:
                     Torneio.consultar(s, robos);
                     break;
                 case 3:
-                    Torneio.iniciarCombate(s, robos);
+                    Torneio.iniciarCombate(s, robos, dao);
                     break;
                 case 4:
-                    Torneio.recuperarEnergia(s, robos);
+                    Torneio.recuperarEnergia(s, robos, dao);
                     break;
                 case 5:
-                    Torneio.rodadaGeral(robos);
+                    Torneio.rodadaGeral(robos, dao);
                     break;
                 case 6:
                     Torneio.classificacaoGeral(robos);
@@ -50,7 +60,7 @@ public class Main {
                     Torneio.estatisticas(robos);
                     break;
                 case 8:
-                    Torneio.excluirRobo(s, robos);
+                    Torneio.excluirRobo(s, robos, dao);
                     break;
                 case 9:
                     Torneio.listar(robos);
@@ -77,5 +87,4 @@ public class Main {
 
         return opt;
     }
-
 }

@@ -3,6 +3,11 @@ public class RoboOfensivo extends Robo {
         super(codigo, nome, ataque, defesa);
     }
 
+    public RoboOfensivo(int codigo, String nome, int ataque, int defesa, int energiaAtual,
+            int vitorias, int derrotas, int pontos, int totalCombates) {
+        super(codigo, nome, ataque, defesa, energiaAtual, vitorias, derrotas, pontos, totalCombates);
+    }
+
     @Override
     public String getTipo() {
         return "Ofensivo";
