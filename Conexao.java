@@ -8,7 +8,7 @@ import java.util.Properties;
 public abstract class Conexao {
     private static Connection conn;
 
-    private static final String URL_PADRAO = "jdbc:mysql://localhost:3306/rinha_robos?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true";
+    private static final String URL_PADRAO = "jdbc:mysql://localhost:3306/torneio_robos?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true";
 
     private Conexao() {
     }
@@ -32,9 +32,9 @@ public abstract class Conexao {
             // O arquivo é opcional; podem ser usadas as configurações padrão/ambiente.
         }
 
-        String url = obterConfiguracao("CAMPEONATO_DB_URL", "db.url", URL_PADRAO, propriedades);
-        String usuario = obterConfiguracao("CAMPEONATO_DB_USER", "db.user", "", propriedades);
-        String senha = obterConfiguracao("CAMPEONATO_DB_PASSWORD", "db.password", "", propriedades);
+        String url = obterConfiguracao("TORNEIO_DB_URL", "db.url", URL_PADRAO, propriedades);
+        String usuario = obterConfiguracao("TORNEIO_DB_USER", "db.user", "", propriedades);
+        String senha = obterConfiguracao("TORNEIO_DB_PASSWORD", "db.password", "", propriedades);
 
         try {
             if (usuario.isBlank()) {
@@ -43,7 +43,7 @@ public abstract class Conexao {
             return DriverManager.getConnection(url, usuario, senha);
         } catch (SQLException e) {
             throw new SQLException("Não foi possível conectar ao MySQL. Confira se o servidor está iniciado, "
-                    + "se o banco 'rinha_robos' existe e se usuário/senha estão corretos. Detalhe: "
+                    + "se o banco 'torneio_robos' existe e se usuário/senha estão corretos. Detalhe: "
                     + e.getMessage(), e);
         }
     }
